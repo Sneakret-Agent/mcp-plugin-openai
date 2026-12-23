@@ -1,0 +1,30 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "sneakret-agent": {
+      "type": "streamable-http",
+      "url": "https://mcp.sneakretagent.com",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "authorizationUrl": "https://studio.sneakretagent.com/oauth/authorize",
+            "tokenUrl": "https://studio.sneakretagent.com/oauth/token",
+            "client": {
+              "mode": "cimd"
+            },
+            "resource": "https://mcp.sneakretagent.com",
+            "defaultScopes": [
+              "org:read",
+              "missions:read",
+              "missions:write",
+              "operations:read",
+              "stats:read",
+              "translations:read"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

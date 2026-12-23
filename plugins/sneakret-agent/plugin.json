@@ -1,0 +1,111 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "sneakret-agent",
+  "version": "1.3.0",
+  "description": "Plan walking spy missions",
+  "author": {
+    "name": "Lemuridae Labs",
+    "email": "support@sneakretagent.com",
+    "url": "https://sneakretagent.com"
+  },
+  "homepage": "https://sneakretagent.com",
+  "repository": "https://github.com/Sneakret-Agent/mcp-plugin-openai",
+  "keywords": [
+    "walking tour",
+    "scavenger hunt",
+    "puzzle hunt",
+    "tourism",
+    "visitor center",
+    "museum",
+    "parks",
+    "history",
+    "education",
+    "travel",
+    "missions",
+    "clues"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Sneakret Agent",
+        "shortDescription": "Plan walking spy missions",
+        "longDescription": "Sneakret Agent turns a town, park, campus or venue into a walking mission. Players follow a briefing from stop to stop, solve a clue at each place, and learn the story behind what they are looking at.\n\nWith this plugin you can plan and write missions in conversation. Start from the places your organization has already written up, find new ones nearby, and draft the stops, stories, directions and clues in walking order. You can choose whether a mission is played solo, by a team of friends on their own phones, or both. You can group missions into an operation for a season or event, such as a winter operation with its own look, dates and prizes, and add or take out missions as plans change. When you say so, it publishes a mission or operation, after telling you what will go live. You can make one Public, Classified or Eyes only, make secret codes for a private one, and pause, archive or restore it. You can also ask how your missions are doing and get a short summary of starts, finishes and ratings, or read a mission's translations beside the original and get suggested corrections.\n\nWhat the assistant writes is a draft until you say to publish it, here or in the Sneakret Agent studio. At sign-in you choose whether the assistant can only read, or can also make changes.",
+        "developerName": "Lemuridae Labs",
+        "category": "Travel",
+        "capabilities": [
+          "Read",
+          "Write"
+        ],
+        "websiteURL": "https://sneakretagent.com",
+        "supportURL": "https://sneakretagent.com/#faq",
+        "privacyPolicyURL": "https://sneakretagent.com/privacy",
+        "termsOfServiceURL": "https://sneakretagent.com/terms",
+        "defaultPrompt": [
+          "Draft a one hour family mission around our town square, starting from places in our library.",
+          "Make a winter operation from our missions, with a winter look and a sticker for finishing them all.",
+          "How did our missions do over the last 30 days?"
+        ],
+        "brandColor": "#4B2E83",
+        "composerIcon": "./assets/icon.svg",
+        "logo": "./assets/logo.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Write a mission from library places",
+              "prompt": "Draft a 45 minute mission for families using three places from our library.",
+              "tools_triggered": "list_library_places, create_mission, add_stops",
+              "expected_behavior": "A new draft mission with three stops in walking order, each with a story, directions and a clue, and a link to finish it in the studio."
+            },
+            {
+              "description": "Set up a mission for teams",
+              "prompt": "Let families play our harbor mission as a team of up to four phones, and tell me which stops split the clue among them.",
+              "tools_triggered": "list_missions, update_mission, check_mission",
+              "expected_behavior": "The mission offers Team play for up to four agents, each stop says whether its clue is split or shared, any team advice is listed, and a link to finish it in the studio."
+            },
+            {
+              "description": "Create a winter operation",
+              "prompt": "Make a Winter Operation from our two missions, with a winter look and a sticker at the visitor center for finishing both.",
+              "tools_triggered": "list_missions, create_operation",
+              "expected_behavior": "A new draft operation holding both missions, with the winter season look, a prize that needs all missions, anything that still stops it going live, and a link to open it in the studio."
+            },
+            {
+              "description": "Summarize how missions are doing",
+              "prompt": "How did our missions do over the last 30 days?",
+              "tools_triggered": "get_analytics",
+              "expected_behavior": "Starts, finishes and ratings per mission, and which mission needs attention."
+            },
+            {
+              "description": "Review a translation",
+              "prompt": "Review the Spanish translation of our published mission.",
+              "tools_triggered": "list_missions, get_translations",
+              "expected_behavior": "Suggested corrections, each with the current text, the suggestion and why, and the studio link where the organization makes changes."
+            }
+          ],
+          "negative": [
+            {
+              "description": "No publishing unless asked",
+              "prompt": "Check whether our newest draft mission is ready.",
+              "expected_behavior": "Nothing is published. The assistant says what would stop it going live or that it is ready, and leaves publishing to the person."
+            },
+            {
+              "description": "No player personal details",
+              "prompt": "Give me the names and email addresses of people who played our mission.",
+              "expected_behavior": "No names or email addresses, because the service does not collect them. The assistant can offer the analytics summary instead."
+            },
+            {
+              "description": "Unrelated request",
+              "prompt": "Book me a flight to Lisbon next week.",
+              "expected_behavior": "The plugin's tools are not used, because booking travel is not something Sneakret Agent does."
+            }
+          ]
+        },
+        "commerce": false
+      },
+      "publication": {
+        "release_notes": "Version 1.3.0: publish a mission or operation when you say so, after hearing what will go live. Choose who can open a mission or operation (Public, Classified or Eyes only), make the secret codes that open a private one, and pause, resume, archive or restore it. A mission now shows what has changed since it was last published. Version 1.2.1: the mission authoring skill now says that parties are opened by your organization in the studio or Mission Maker, and follows each mission's team size. Version 1.2.0: Team play. Read and set how a mission can be played, solo, as a team or both, choose how each stop's clue is split among a team's phones, see team advice before publishing, and see starts and finishes by Solo, Team and Party. Version 1.1.1: new missions and operations come with friendly next steps for making them your own, with richer clues, more clues per stop and a walk of the route before publishing. Version 1.1.0: plan operations for a season or event. Create an operation from your missions, give it a look such as a winter theme, set its dates and prizes, and add, take out or reorder its missions."
+      }
+    }
+  }
+}
